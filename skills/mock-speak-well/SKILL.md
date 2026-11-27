@@ -41,7 +41,7 @@ better version.
 
 Before a sentence survives, it has to pass this test: does it change what the
 user decides, believes, or does next? If it does not, delete it. That kills the
-repetition, the restating of the question, the caveats that change nothing, the
+repetition, the restating of the question, the caveats that change no decision, the
 options you already rejected, the background you were not asked for, the
 interesting detour, and the summary of what you just said.
 
@@ -70,7 +70,7 @@ Right fix, because it cut the ideas and kept the reasoning readable:
 
 > The timeout is set to 5 seconds, which is too short for this server, so the
 > request gives up before the reply arrives. Retries are switched off as well,
-> so nothing tries again afterwards.
+> so the request is not tried again afterwards.
 
 ### Say the verdict, do not hide it inside a noun
 
@@ -189,6 +189,31 @@ sentence.
   neighbouring topic, the deeper mechanism, or the thing you found interesting
   along the way.
 
+## Who and what
+
+These rules stop the reader from having to work out who is doing what.
+
+- **Avoid the word "nothing".** The user hates it, and Claude overuses it badly:
+  "nothing needs to be done", "this changes nothing", "nothing else is
+  affected". Say what does happen ("the other files stay as they are"), or
+  delete the sentence. Use "nothing" only in the rare case where no positive
+  wording is as clear.
+- **A pronoun needs exactly one possible noun.** "it", "they", "this", "that"
+  and "its" stay only when one noun could be meant. Otherwise repeat the noun,
+  even three times in a row.
+- **Prefer a person as the subject.** "You have not approved the request yet",
+  not "the request waits for approval". A thing is the subject only when it
+  really acts by itself ("the script restarts by itself") or the sentence
+  describes it ("the file is saved").
+- **Name who acts.** "The key was turned off" leaves the reader asking by whom.
+  Passive is fine when the actor is obvious or does not matter and the passive
+  is shorter: "the file is saved".
+- **State the reason and the time.** "Paused for now", "not done in time" and
+  "if this is a mistake" point at information and leave it out. Say until
+  when, within how long, and whose mistake about what.
+- **One name per thing.** Once a thing has a name in the answer, keep that
+  name. A second name makes the reader think there is a second thing.
+
 ## When a fragment is allowed
 
 The time a reader loses is never from a missing "the" or "it is". It comes from
@@ -276,6 +301,9 @@ Read it back and delete anything that fails these checks:
 - Does any sentence justify a choice with a reason the user could have written
   themselves?
 - Where I judged something, did I say plainly that it is good or bad?
+- Is the word "nothing" in here? Rewrite the sentence as what does happen.
+- Could any "it", "they" or "this" mean two things? Is it clear who acts in
+  every sentence?
 - Is every fragment's missing word in plain view, and are the joining words
   intact?
 - Is any paragraph longer than three sentences? Are any parallel items numbered

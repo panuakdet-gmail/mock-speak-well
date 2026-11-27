@@ -2,7 +2,7 @@
 
 A skill for [Claude Code](https://claude.com/claude-code) that makes it **write answers you can read on a phone, in one go, without rereading a sentence.**
 
-Short, but not clipped. The shortness comes from cutting whole ideas — the restated question, the caveat that changes nothing, the summary of what it just said — and then writing what survives in full, ordinary English. It does not come from squeezing what is left into telegram style, which is what most "be concise" instructions actually produce. A fragment is fine when every word it leaves out is in plain view, such as right after a bold label, but the words that carry the reasoning ("because", "so", "otherwise") are never dropped. No paragraph runs past three sentences, and a set of parallel points is always a list, never "First... Second... Third..." inside one paragraph.
+Short, but not clipped. The shortness comes from cutting whole ideas — the restated question, the caveat that changes no decision, the summary of what it just said — and then writing what survives in full, ordinary English. It does not come from squeezing what is left into telegram style, which is what most "be concise" instructions actually produce. A fragment is fine when every word it leaves out is in plain view, such as right after a bold label, but the words that carry the reasoning ("because", "so", "otherwise") are never dropped. No paragraph runs past three sentences, and a set of parallel points is always a list, never "First... Second... Third..." inside one paragraph.
 
 It also bans four habits that make an answer tiring rather than long: hiding the verdict inside a noun instead of saying "this is wrong", explaining your own code and tools back to you, justifying a recommendation with something everybody already knows, and asking you a question it could have answered itself.
 
@@ -34,7 +34,7 @@ Config: timeout too low (5s). Poss. cause. Also retry=0 -> no recovery. Check bo
 ```
 The timeout is set to 5 seconds, which is too short for this server, so the
 request gives up before the reply arrives. Retries are switched off as well,
-so nothing tries again afterwards.
+so the request is not tried again afterwards.
 ```
 
 **Say the verdict out loud.** You should never have to work out from a noun whether something is a complaint or a compliment. If it is a mistake, the answer says "this is wrong".
@@ -45,13 +45,17 @@ so nothing tries again afterwards.
 
 **Guess instead of interviewing you.** Above 60% confidence, it picks the obvious option and tells you the assumption in one line. That threshold comes from its sibling skill, [minimal-edits](https://github.com/panuakdet-gmail/mock-minimal-edits).
 
+**Make it clear who does what.** A pronoun such as "it" or "they" stays only when one noun could be meant; otherwise the noun is repeated. A person is the subject where possible ("You have not approved the request yet", not "the request waits for approval"), and a thing keeps one name for the whole answer. Phrases that hint at a reason or a time and then leave it out, such as "paused for now", are replaced by the reason or the time.
+
+**Avoid the word "nothing".** Assistants overuse it: "nothing needs to be done", "this changes nothing". The skill says what does happen instead, such as "the other files stay as they are".
+
 **Leave the hard parts alone.** Error messages, stack traces, commands, file paths, exact flag names and numbers that matter are never simplified or shortened — they stay in code blocks, untouched, with the plain-English explanation written around them.
 
 ## What you need
 
-- [Claude Code](https://claude.com/claude-code) — Anthropic's assistant for your terminal. Install it first; nothing here works without it.
+- [Claude Code](https://claude.com/claude-code) — Anthropic's assistant for your terminal. Install it first, because the skill runs inside it.
 
-That's the whole list. No other tools, no accounts, no configuration.
+That is the whole list: no other tools, accounts or configuration are needed.
 
 ## Installing
 
@@ -126,7 +130,7 @@ You do not need to plan for it. Use it the moment an answer defeats you:
 /mock-speak-well
 ```
 
-It rewrites the previous answer and says nothing about having done so — no apology, no "here is a clearer version". Saying "that was too long to read" has the same effect.
+It rewrites the previous answer without comment — no apology, no "here is a clearer version". Saying "that was too long to read" has the same effect.
 
 An answer written under the skill looks like this. The verdict is in the first line, the reasons are specific to the project rather than general truths, and the decision you have to make is spelled out at the bottom with the exact words to reply:
 
@@ -155,7 +159,7 @@ Once the skill is on, it reads your messages for signs of how much you can take 
 
 | You write | You get |
 |---|---|
-| nothing special | the normal style described above |
+| no signal word | the normal style described above |
 | "concise", "concisely" or "สั้นๆ" | very concise answers: the verdict and the next step, at most four sentences or four one-line bullets; anything more is offered with an exact reply word |
 | a word in ALL CAPS, "ffs", or an exclamation mark | the shortest answer possible, often one or two sentences, with every reason and side note cut |
 
@@ -170,6 +174,7 @@ Not files. The skill changes how the assistant writes for the rest of the conver
 - Am I explaining your own code, tools or decisions back to you?
 - Does any sentence justify a choice with a reason you could have written yourself?
 - Where I judged something, did I say plainly that it is good or bad?
+- Is the word "nothing" in here? Could any "it", "they" or "this" mean two things?
 - Is every sentence a real sentence, with its connecting words intact?
 - Would a tired person on a phone get through this in one go?
 
@@ -183,4 +188,4 @@ The 60% guess-don't-ask threshold is shared with [minimal-edits](https://github.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). It covers the text in this repository. It says nothing about Simplified Technical English, which belongs to ASD, and nothing about the idea of writing plainly, which belongs to no one.
+MIT — see [LICENSE](LICENSE). It covers the text in this repository. It does not cover Simplified Technical English, which belongs to ASD, or the idea of writing plainly, which belongs to no one.
