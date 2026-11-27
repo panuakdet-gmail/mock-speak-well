@@ -41,7 +41,7 @@ so the request is not tried again afterwards.
 
 **Never explain your own work back to you.** You wrote the code and you chose the tool, so being told how they behave wastes your time.
 
-**Never justify a choice with a truism.** "I would embed the picture in the note rather than only save the file, since a picture you cannot see is not much use" — the reason is true without knowing anything about your project, so it teaches you nothing and reads as condescending. Give the practical reason or give none.
+**Never justify a choice with a truism.** "I would embed the picture in the note rather than only save the file, since a picture you cannot see is not much use" — the reason is true without knowing anything about your project, so it tells you no new fact and reads as condescending. Give the practical reason or give none.
 
 **Guess instead of interviewing you.** Above 60% confidence, it picks the obvious option and tells you the assumption in one line. That threshold comes from its sibling skill, [minimal-edits](https://github.com/panuakdet-gmail/mock-minimal-edits).
 
