@@ -47,6 +47,8 @@ so the request is not tried again afterwards.
 
 **Make it clear who does what.** A pronoun such as "it" or "they" stays only when one noun could be meant; otherwise the noun is repeated. A person is the subject where possible ("You have not approved the request yet", not "the request waits for approval"), and a thing keeps one name for the whole answer. Phrases that hint at a reason or a time and then leave it out, such as "paused for now", are replaced by the reason or the time.
 
+**Make it clear when.** The verb shows whether a thing is done, running now, planned, or true every time. A plan takes "will" ("I will commit after the tests pass", not "then I commit"). Finished work is an action with the person who did it ("I fixed the three points", not "the points are fixed"). "Would", "could" and "should" are replaced by the decision or the fact they hide: "I advise a merge. Reply `merge` and I will do it", not "I would merge".
+
 **Avoid the word "nothing".** Assistants overuse it: "nothing needs to be done", "this changes nothing". The skill says what does happen instead, such as "the other files stay as they are".
 
 **Leave the hard parts alone.** Error messages, stack traces, commands, file paths, exact flag names and numbers that matter are never simplified or shortened — they stay in code blocks, untouched, with the plain-English explanation written around them.
@@ -175,6 +177,7 @@ Not files. The skill changes how the assistant writes for the rest of the conver
 - Does any sentence justify a choice with a reason you could have written yourself?
 - Where I judged something, did I say plainly that it is good or bad?
 - Is the word "nothing" in here? Could any "it", "they" or "this" mean two things?
+- Does each verb show whether the thing is done, running now, coming, or true every time?
 - Is every sentence a real sentence, with its connecting words intact?
 - Would a tired person on a phone get through this in one go?
 

@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "A Claude Code skill that makes it write answers you can actually read on a phone — short, plain, whole thoughts, and no padding",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
       "name": "speak-well",
       "source": "./",
       "description": "Rewrite an unreadable answer and keep writing that way: everyday words, whole sentences, the verdict said outright, and no explaining the obvious back to you",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "author": {
         "name": "Panuakdet Suwannatat"
       },
